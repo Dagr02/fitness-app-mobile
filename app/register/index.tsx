@@ -22,12 +22,7 @@ export default function Register() : ReactNode {
                 throw new Error('Registration Failed');
             }
 
-            const data = await response.json();
-            if(data.token){
-                router.push('/login');
-            } else{
-                setError('Registration failed');
-            }
+            router.push('/login');
 
         }catch(err){
             console.log(err);
