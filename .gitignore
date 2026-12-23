@@ -41,8 +41,4 @@ yarn-error.*
 # vscode
 .vscode/
 
-
-
-package-lock.json
-
 app-example
