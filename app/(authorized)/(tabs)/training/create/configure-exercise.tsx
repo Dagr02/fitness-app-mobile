@@ -4,7 +4,8 @@ import { Text, TextInput, Button } from 'react-native-paper';
 
 import { useDraftProgram } from '@/components/providers/DraftProgramProvider'; // <-- use draft
 import { useState } from 'react';
-
+import { toWholeNumber } from '@/utils/numbers';
+import { toDecimalNumber } from '@/utils/numbers';
 export default function ConfigureExerciseScreen() {
     const { id, day } = useLocalSearchParams<{ id: string, day: string }>();
     const dayIndex = parseInt(day || '0');
@@ -15,7 +16,7 @@ export default function ConfigureExerciseScreen() {
 
     const [reps, setReps] = useState(exercise?.reps || 0);
     const [sets, setSets] = useState(exercise?.sets || 0);
-    const [weight, setWeight] = useState(exercise?.weightUsed || 0);
+    const [weight, setWeight] = useState((exercise?.weight ?? 0).toString());
 
     if (!exercise) {
         return <Text style={{ color: 'white', padding: 20 }}>Exercise not found</Text>;
@@ -25,7 +26,7 @@ export default function ConfigureExerciseScreen() {
         if (!draft.days) return;
         const updatedDays = [...draft.days];
         const exercises = updatedDays[dayIndex].exercises.map((e) =>
-            e.exerciseId.toString() === id ? { ...e, sets, reps, weightUsed: weight } : e
+            e.exerciseId.toString() === id ? { ...e, sets, reps, weight: toDecimalNumber(weight) } : e
         );
         updatedDays[dayIndex].exercises = exercises;
         setDraft({ days: updatedDays }); // <-- update draft
@@ -42,7 +43,7 @@ export default function ConfigureExerciseScreen() {
                 keyboardType="number-pad"
                 mode='outlined'
                 value={sets.toString()}
-                onChangeText={(text) => setSets(Number(text))}
+                onChangeText={(text) => setSets(toWholeNumber(text))}
             />
 
             <Text variant='headlineSmall' style={styles.label}>Reps:</Text>
@@ -51,16 +52,16 @@ export default function ConfigureExerciseScreen() {
                 keyboardType="number-pad"
                 mode='outlined'
                 value={reps.toString()}
-                onChangeText={(text) => setReps(Number(text))}
+                onChangeText={(text) => setReps(toWholeNumber(text))}
             />
 
             <Text variant='headlineSmall' style={styles.label}>Weight:</Text>
             <TextInput
                 style={styles.input}
-                keyboardType="number-pad"
+                keyboardType="decimal-pad"
                 mode='outlined'
-                value={weight.toString()}
-                onChangeText={(text) => setWeight(Number(text))}
+                value={weight}
+                onChangeText={setWeight}
             />
 
             <Button mode='contained' onPress={handleSave} > Save </Button>

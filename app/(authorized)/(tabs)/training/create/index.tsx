@@ -4,7 +4,7 @@ import { Button, Text, TextInput} from "react-native-paper";
 import { useState} from 'react'
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
-
+import { toWholeNumber } from '@/utils/numbers';
 import { useDraftProgram } from '@/components/providers/DraftProgramProvider'; // use this instead of useProgram
 
 export default function CreateProgramScreen() {
@@ -53,7 +53,7 @@ export default function CreateProgramScreen() {
                     value={(draft.numDays ?? '').toString()}
                     mode='outlined'
                     onChangeText={(val) =>
-                        setDraft({ numDays: Number(val) })
+                        setDraft({ numDays: toWholeNumber(val) })
                     }
                     style={styles.input}
                     keyboardType="number-pad"

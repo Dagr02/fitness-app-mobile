@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const BASE_URL = 'http://192.168.1.6:9090';
+export const BASE_URL = 'http://192.168.1.2:9090';
 
 const fetchData = (endpoint: string) => {
     return tryRequest(endpoint, { method: 'GET', headers: { 'Content-Type': 'application/json' } });

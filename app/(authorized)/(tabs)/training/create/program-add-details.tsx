@@ -11,7 +11,7 @@ type DayExercise = {
   exerciseName: string;
   sets: number;
   reps: number;
-  weightUsed?: number;
+  weight?: number;
 };
 
 type DayData = {
@@ -86,7 +86,7 @@ export default function ProgramAddDetailsScreen() {
                       name: exercise.exerciseName,
                       sets: exercise.sets,
                       reps: exercise.reps,
-                      weight: exercise.weightUsed,
+                      weight: exercise.weight,
                     }} />
                   </View>
                 ))

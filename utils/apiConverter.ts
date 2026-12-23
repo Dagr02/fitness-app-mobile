@@ -32,7 +32,7 @@ export function convertProgramDataToCreateProgramDTO(data: ProgramData): CreateP
         exerciseId: exercise.exerciseId,
         sets: exercise.sets,
         reps: exercise.reps,
-        weight: exercise.weightUsed,
+        weight: exercise.weight,
       })),
     })),
   };
@@ -76,7 +76,7 @@ export function convertProgramDataToUpdateProgramDTO(data: ProgramData): UpdateP
         exerciseId: exercise.exerciseId,
         sets: exercise.sets,
         reps: exercise.reps,
-        weight: exercise.weightUsed,
+        weight: exercise.weight,
       })),
     })),
   };

@@ -10,7 +10,7 @@ export type ProgramExercise = {
     dayNumber?: number;
     completedSets?: number;
     completedReps?: number;
-    weightUsed?: number;
+    weight?: number;
     workoutDate?: string;
 };
 
