@@ -9,3 +9,7 @@ export const isProgramValid = (data: ProgramData): boolean => {
 
   return true;
 };
+
+export const findEmptyDays = (days: ProgramData['days'], numDays: number): number[] =>
+  Array.from({ length: numDays }, (_, i) => i + 1)
+    .filter((dayNumber) => !days[dayNumber - 1]?.exercises.length);

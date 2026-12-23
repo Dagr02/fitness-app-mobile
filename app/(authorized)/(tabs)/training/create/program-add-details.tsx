@@ -6,6 +6,8 @@ import api from "@/config/api";
 import { useDraftProgram } from '@/components/providers/DraftProgramProvider'; // <-- use draft
 import { convertProgramDataToCreateProgramDTO } from '@/utils/apiConverter';
 
+import { findEmptyDays } from '@/utils/validation';
+
 type DayExercise = {
   exerciseId: number;
   exerciseName: string;
@@ -24,12 +26,15 @@ export default function ProgramAddDetailsScreen() {
   const router = useRouter();
 
   const handleSave = async (): Promise<void> => {
+      const emptyDays = findEmptyDays(draft.days ?? [], draft.numDays ?? 0);
+      if (emptyDays.length > 0) {
+        alert(`Add at least one exercise to day ${emptyDays.join(', ')}.`);
+        return;
+      }
     try {
-      // You may need to cast or transform draft to ProgramData if your converter expects full ProgramData
-      // For now, assume your draft is complete enough for the converter
       const payload = convertProgramDataToCreateProgramDTO({
         program: {
-          id: 0, // or omit if not needed
+          id: 0,
           name: draft.program?.name ?? '',
           description: draft.program?.description ?? '',
           startDate: draft.program?.startDate ?? '',

@@ -8,6 +8,8 @@ import ExerciseCard from "@/components/training/ExerciseCard";
 import api from "@/config/api";
 import { convertProgramDataToUpdateProgramDTO } from "@/utils/apiConverter";
 import { toWholeNumber } from '@/utils/numbers';
+import { findEmptyDays } from '@/utils/validation';
+
 export default function EditProgramScreen() {
     const { draft, setDraft, resetDraft } = useDraftProgram();
 
@@ -17,6 +19,11 @@ export default function EditProgramScreen() {
     const router = useRouter();
 
     const handleSave = async (): Promise<void> => {
+        const emptyDays = findEmptyDays(draft.days ?? [], draft.days?.length ?? 0);
+        if (emptyDays.length > 0) {
+          alert(`Add at least one exercise to day ${emptyDays.join(', ')}.`);
+          return;
+        }
         try {
             setSaving(true);
             const payload = convertProgramDataToUpdateProgramDTO({
