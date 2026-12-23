@@ -1,64 +1,50 @@
-# Fitness App 
+# Fitness App
 
-Just a basic starter React Native app built with expo for creating training programs, exercises and tracking workouts.
+[![CI](https://github.com/Dagr02/fitness-app-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/Dagr02/fitness-app-mobile/actions/workflows/ci.yml)
 
----
+A React Native app for creating training programmes and tracking workouts, built with Expo and TypeScript. It uses the [Fitness App backend](https://github.com/Dagr02/fitness-app-backend), a Spring Boot API.
 
-##  Features
+## Features
 
-- User registration and login
-- Token-based authentication along with refresh token
-- Workout tracking
+- Registration and login, with access and refresh tokens
+- Create, edit and delete training programmes
+- Create your own exercises
+- Log workouts and see progress on a dashboard
 
----
+## Demo
 
-## Preview
+- [Creating a programme (YouTube)](https://youtu.be/3mwuLC7Ln_M)
+- [Dashboard (YouTube)](https://youtu.be/Cb_PgN6viSA)
 
-### Create Program Flow
-<video src="assets/createflow-2x.mp4" width="320" autoplay loop muted controls></video>
-[Watch demo on YouTube](https://youtu.be/3mwuLC7Ln_M?si=qT2uUxDNy3pmunlj)
+| Login | Register | Workout |
+|---|---|---|
+| <img src="assets/login.png" width="200" alt="Login screen"/> | <img src="assets/register.png" width="200" alt="Register screen"/> | <img src="assets/workoutScreen.png" width="200" alt="Workout screen"/> |
 
-### Dashboard
-<video src="assets/dashboard-2x.mp4" width="320" autoplay loop muted controls></video>
-[Watch demo on YouTube](https://youtu.be/Cb_PgN6viSA?si=1dkG9obLdrnQ6An3)
+## Run it locally
 
+You need **Node.js 22**, **[Android Studio](https://developer.android.com/studio)** with an emulator, and the [backend](https://github.com/Dagr02/fitness-app-backend) running.
 
-###  Screenshots
-
-<table>
-  <tr>
-    <td><img src="assets/login.png" width="200"/></td>
-    <td><img src="assets/register.png" width="200"/></td>
-    <td><img src="assets/workoutScreen.png" width="200"/></td>
-  </tr>
-</table>
-
----
-
-##  To try out:
-
-1. Clone this repo and the [back-end]()
+1. Clone the repository and install the packages:
 
    ```bash
-   git clone https://github.com/Dagr02/fitness-app-mobile
+   git clone https://github.com/Dagr02/fitness-app-mobile.git
    cd fitness-app-mobile
+   npm ci
+   ```
 
-2. Make sure you have nodejs, then install dependancies:
+2. In `config/api.ts`, set `BASE_URL` to the address of your backend, such as `http://localhost:9090`.
+
+3. Build the app and open it in the emulator:
+
    ```bash
-   npm install
+   npx expo run:android
+   ```
 
-3. Start the development server:
-   ```bash
-   npx expo start
+## Tests
 
-4. Launch the app via [Android Studio Emulator](https://developer.android.com/studio) or your physical device using [Expo Go](https://expo.dev/go)
+```bash
+npx tsc --noEmit
+npx jest
+```
 
-
-### Prerequisites
-
-- Make sure to have Node-Js and Expo CLI installed. 
-   ```bash
-   npm install -g expo-cli
-
-
----
+GitHub Actions runs both on every pull request.
