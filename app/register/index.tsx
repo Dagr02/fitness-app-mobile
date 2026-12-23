@@ -3,6 +3,8 @@ import {View, StyleSheet, KeyboardAvoidingView, Platform} from "react-native";
 import {router} from "expo-router";
 import {Text, TextInput, Button} from "react-native-paper";
 
+import { BASE_URL } from '@/config/api';
+
 export default function Register() : ReactNode {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -12,7 +14,7 @@ export default function Register() : ReactNode {
 
     const register = async (): Promise<void> => {
         try{
-            const response = await fetch('http://192.168.1.6:9090/registration', {
+            const response = await fetch(`${BASE_URL}/registration`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json'},
                 body: JSON.stringify({email, password, firstname, lastname}),

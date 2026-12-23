@@ -4,6 +4,8 @@ import { View,  StyleSheet, KeyboardAvoidingView, Platform} from "react-native";
 import { TextInput, Button, Text } from "react-native-paper";
 import { router } from "expo-router";
 
+import { BASE_URL } from '@/config/api';
+
 export default function Login(): ReactNode {
     const { signIn } = useAuthSession();
     const [email, setEmail] = useState("");
@@ -12,7 +14,7 @@ export default function Login(): ReactNode {
 
     const login = async (): Promise<void> => {
         try {
-            const response = await fetch('http://192.168.1.6:9090/login', {
+            const response = await fetch(`${BASE_URL}/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -51,6 +53,9 @@ export default function Login(): ReactNode {
                     placeholder="Email"
                     value={email}
                     onChangeText={setEmail}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    keyboardType="email-address"
                     mode="outlined"
                     style={styles.input}
                 />

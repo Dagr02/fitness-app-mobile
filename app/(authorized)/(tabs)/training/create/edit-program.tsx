@@ -7,7 +7,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import ExerciseCard from "@/components/training/ExerciseCard";
 import api from "@/config/api";
 import { convertProgramDataToUpdateProgramDTO } from "@/utils/apiConverter";
-
+import { toWholeNumber } from '@/utils/numbers';
 export default function EditProgramScreen() {
     const { draft, setDraft, resetDraft } = useDraftProgram();
 
@@ -79,7 +79,7 @@ export default function EditProgramScreen() {
             <TextInput
                 value={(draft.numDays ?? draft.days?.length ?? 0).toString()}
                 onChangeText={(val) => {
-                    const newNumDays = Number(val);
+                    const newNumDays = toWholeNumber(val);
                     const currentDays = draft.days ?? [];
 
                     let updatedDays = [...currentDays];
@@ -176,7 +176,7 @@ export default function EditProgramScreen() {
                                             name: exercise.exerciseName,
                                             sets: exercise.sets,
                                             reps: exercise.reps,
-                                            weight: exercise.weightUsed,
+                                            weight: exercise.weight,
                                         }}
                                     />
                                 </View>

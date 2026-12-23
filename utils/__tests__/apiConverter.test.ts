@@ -16,7 +16,7 @@ const data: ProgramData = {
     {
       dayNumber: 2,
       exercises: [
-        { exerciseId: 10, programExerciseId: 55, exerciseName: 'Squat', sets: 3, reps: 5, orderIndex: 0, weightUsed: 100 },
+        { exerciseId: 10, programExerciseId: 55, exerciseName: 'Squat', sets: 3, reps: 5, orderIndex: 0, weight: 100 },
       ],
     },
   ],

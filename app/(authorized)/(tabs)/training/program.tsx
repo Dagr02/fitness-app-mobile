@@ -3,7 +3,7 @@ import React, { useState, useCallback } from 'react';
 import { View, ScrollView, StyleSheet, Alert } from 'react-native';
 import { Text, TextInput, Button, } from 'react-native-paper';
 import { ProgramExercise, useProgram } from '@/components/providers/ProgramProvider';
-
+import { toDecimalNumber } from '@/utils/numbers';
 
 import api from '@/config/api';
 import WorkoutLogCard from '@/components/training/WorkoutLogCard';
@@ -56,7 +56,7 @@ export default function ProgramScreen() {
                     programExerciseId: parseInt(exerciseId),
                     setNumber: i + 1,
                     completedReps: parseInt(set.reps ?? '0'),
-                    weightUsed: parseFloat(set.weight ?? '0'),
+                    weightUsed: toDecimalNumber(set.weight ?? '0'),
                     workoutDate: new Date().toISOString(),
                 }))
         );
